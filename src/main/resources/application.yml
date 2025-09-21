@@ -1,0 +1,39 @@
+
+spring:
+  application:
+    name: air-demo
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/airdemo
+    username: postgres
+    password: postgres
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: bookings
+        format_sql: true
+        use_sql_comments: true
+        highlight_sql: true
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: always
+
+logging:
+  level:
+    root: INFO
+    demo.bookings.airdemo: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.web.servlet.mvc.method.annotation.ExceptionHandlerExceptionResolver: TRACE
+    org.springframework.boot.autoconfigure.web.servlet.error: TRACE
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+    org.hibernate.orm.jdbc.extract: TRACE
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: TRACE
